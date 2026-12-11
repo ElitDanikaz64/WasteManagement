@@ -98,6 +98,15 @@ namespace WasteManagmentTests
             WasteDelivery _wd = new WasteDelivery("H-001", WasteType.Plastic, 60);
 
             Assert.AreEqual(300, _wd.CalculateFee());
+        }
+
+        [TestMethod]
+        public void CalculateFee_SmallestFee_ReturnsTwenty()
+        {
+
+            WasteDelivery _wd = new WasteDelivery("H-001", WasteType.Paper, 51);
+
+            Assert.AreEqual(20, _wd.CalculateFee());
 
         }
 
