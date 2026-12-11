@@ -5,15 +5,6 @@ namespace WasteManagmentTests
     [TestClass]
     public sealed class UnitTest1
     {
-        private RecyclingCenter _rc;
-
-        [TestInitialize]
-        public void Init()
-        {
-
-            _rc = new RecyclingCenter();
-            
-        }
 
         [TestMethod]
         public void Constructor_ValidData_SetsProperty()
