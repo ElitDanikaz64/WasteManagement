@@ -1,56 +1,58 @@
-namespace WasteManagement;
-
-public class RecyclingCenter
+namespace WasteManagement
 {
-    private const int YearlyLimitKg = 300;
-
-    private List<WasteDelivery> _deliveries;
-
-    public RecyclingCenter()
+    public class RecyclingCenter
     {
-        _deliveries = new List<WasteDelivery>();
-    }
+        private const int YearlyLimitKg = 300;  
 
-    public int DeliveryCount()
-    {
-        return _deliveries.Count;
-    }
+        private List<WasteDelivery> _deliveries;
 
-    public bool AddDelivery(WasteDelivery delivery)
-    {
-        if (!delivery.IsValid())
+        public RecyclingCenter()
         {
-            return false;
+            _deliveries = new List<WasteDelivery>();
         }
-        if (TotalWeight(delivery.HouseholdId) + delivery.WeightKg >= YearlyLimitKg)
+
+        public int DeliveryCount()
         {
-            return false;
+            return _deliveries.Count;
         }
-        _deliveries.Add(delivery);
-        return true;
-    }
 
-    public int TotalWeight(string householdId)
-    {
-        return _deliveries.Where(d => d.HouseholdId == householdId).Sum(d => d.WeightKg);
-    }
-
-    public int TotalWeightByType(WasteType type)
-    {
-        return _deliveries.Where(d => d.Type == type).Sum(d => d.WeightKg);
-    }
-
-    public int TotalFee(string householdId)
-    {
-        return _deliveries.Where(d => d.HouseholdId == householdId).Sum(d => d.CalculateFee());
-    }
-
-    public WasteDelivery HeaviestDelivery()
-    {
-        if (_deliveries.Count == 0)
+        public bool AddDelivery(WasteDelivery delivery)
         {
-            return null;
+            if (!delivery.IsValid())
+            {
+                return false;
+            }
+            if (TotalWeight(delivery.HouseholdId) + delivery.WeightKg >= YearlyLimitKg)
+            {
+                return false;
+            }
+            _deliveries.Add(delivery);
+            return true;
         }
-        return _deliveries.OrderByDescending(d => d.WeightKg).First();
+
+        public int TotalWeight(string householdId)
+        {
+            return _deliveries.Where(d => d.HouseholdId == householdId).Sum(d => d.WeightKg);
+        }
+
+        public int TotalWeightByType(WasteType type)
+        {
+            return _deliveries.Where(d => d.Type == type).Sum(d => d.WeightKg);
+        }
+
+        public int TotalFee(string householdId)
+        {
+            return _deliveries.Where(d => d.HouseholdId == householdId).Sum(d => d.CalculateFee());
+        }
+
+        public WasteDelivery HeaviestDelivery()
+        {
+            if (_deliveries.Count == 0)
+            {
+                return null;
+            }
+            return _deliveries.OrderByDescending(d => d.WeightKg).First();
+        }
     }
+
 }
