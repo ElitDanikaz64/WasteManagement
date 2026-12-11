@@ -27,7 +27,7 @@ public class WasteDelivery
         set { _weightKg = value; }
     }
 
-    public WasteDelivery(string householdId, WasteType type, int weightKg)
+    public WasteDelivery(string householdId, WasteType type, int weightKg)  
     {
         HouseholdId = householdId;
         Type = type;
@@ -64,6 +64,6 @@ public class WasteDelivery
         {
             return 0;
         }
-        return WeightKg * PricePerKg();
+        return (WeightKg - FreeLimitKg) * PricePerKg();
     }
 }

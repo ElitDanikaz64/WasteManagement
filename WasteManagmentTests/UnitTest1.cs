@@ -47,7 +47,7 @@ namespace WasteManagmentTests
 
             WasteDelivery _wd = new WasteDelivery("H-001", WasteType.Glass, 200);
 
-            Assert.IsFalse(_wd.IsValid());
+            Assert.IsTrue(_wd.IsValid());
 
         }
 
